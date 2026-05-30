@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+  postgres:
+    build: .
+    container_name: scripture-postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - scripture_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: scripture_db
+      POSTGRES_USER: scripture_user
+      POSTGRES_PASSWORD: scripture_pass
+
+volumes:
+  scripture_data:
